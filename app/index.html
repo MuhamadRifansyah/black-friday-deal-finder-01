@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DealHound — Black Friday Deal Finder 2026</title>
+<meta name="description" content="30 real Black Friday 2026 deals, checked against their sources on 29 Nov 2026. Search and filter by category, store and discount — with an honest verdict on whether each deal is really a deal.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <p class="kicker">Black Friday 2026 &middot; 27 Nov &ndash; Cyber Monday 30 Nov</p>
+    <h1>DealHound</h1>
+    <p class="tagline">Real Black Friday deals, checked — not just advertised. Every price below was verified against the source named on its card. The verdict badge says whether it is really a deal.</p>
+    <p class="stats" id="stats"></p>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="controls" aria-label="Search and filter deals">
+    <input id="q" type="search" placeholder="Search a product or store…" aria-label="Search deals">
+    <label>Category
+      <select id="category"><option value="All">All categories</option></select>
+    </label>
+    <label>Store
+      <select id="store"><option value="All">All stores</option></select>
+    </label>
+    <label>Min. discount
+      <select id="minDiscount">
+        <option value="0">Any discount</option>
+        <option value="20">20% or more</option>
+        <option value="40">40% or more</option>
+        <option value="50">50% or more</option>
+      </select>
+    </label>
+    <label>Sort by
+      <select id="sort">
+        <option value="saving">Biggest saving ($)</option>
+        <option value="pct">Biggest discount (%)</option>
+        <option value="low">Lowest price</option>
+        <option value="high">Highest price</option>
+      </select>
+    </label>
+    <label class="check"><input id="realOnly" type="checkbox"> Real deals only</label>
+  </section>
+
+  <p class="count" id="count" aria-live="polite"></p>
+  <div class="grid" id="grid"></div>
+  <p class="empty" id="empty" style="display:none">No deals match those filters. Try clearing the search or lowering the minimum discount.</p>
+
+  <section class="how">
+    <h2>How the verdict works</h2>
+    <ul>
+      <li><span class="verdict v-real">REAL DEAL</span> — 40% or more off the usual price.</li>
+      <li><span class="verdict v-good">GOOD DEAL</span> — 20–39% off. A solid saving.</li>
+      <li><span class="verdict v-warm">WARM</span> — 10–19% off. A cut, not a steal.</li>
+      <li><span class="verdict v-weak">WEAK</span> — under 10% off. Not worth rushing for.</li>
+    </ul>
+    <p>A crossed-out price is the usual price the source showed, not an inflated "was" price invented for the sale. Where a deal's discount is small but the cut itself is rare — the first ever on a new console, for example — the note on the card says so.</p>
+  </section>
+</main>
+
+<footer class="wrap fine">
+  <p>All 30 deals checked <span id="checkedAt"></span>. Prices move fast on Black Friday weekend — confirm the price at the store before you buy. DealHound is an independent deal finder; it is not affiliated with Amazon, Best Buy, Walmart, Target, Dell, Sony or HexClad, and it uses no store's branding, text or images.</p>
+  <p>&copy; <span id="year"></span> DealHound. Built for the make.fun Black Friday deal finder bounty.</p>
+</footer>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true">
+  <div class="modal-card" id="modalBody"></div>
+</div>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
